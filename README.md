@@ -381,7 +381,8 @@ docker build -f Dockerfile.gpu --build-arg HF_TOKEN=$HF_TOKEN -t backend:gpu ./a
 
 The frontend offers two selectable model configurations. **Standard** uses
 `LLM_MODEL` with a user-editable system prompt. **Landtagstil** uses `GEMMA_MODEL`
-with the fixed prompt the adapter was trained on (`app/backend/prompt_gemma.txt`).
+and defaults to the prompt the adapter was trained on (`app/backend/prompt_gemma.txt`);
+users can edit it and reset it to that default.
 Both configurations use the same `LLM_BASE_URL` / `LLM_API_KEY`; only the model and
 prompt differ. The api key is held server-side and is never sent to the browser.
 System prompts live in `app/backend/prompt_*.txt`.

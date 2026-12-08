@@ -54,6 +54,10 @@ export interface LLMConfigPublic {
   system_prompt: string;
   // Markdown usage notes for this configuration, null when it has none.
   usage_notes: string | null;
+  // Hint shown under the prompt editor, null for the generic hint.
+  prompt_note: string | null;
+  // False when the no-TOP path must keep this config's own prompt.
+  uses_generic_prompt: boolean;
 }
 
 export interface LLMConfigsResponse {

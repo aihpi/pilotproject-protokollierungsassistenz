@@ -62,7 +62,7 @@ The response must list `gemma` with the expected `model`. Then generate one Land
 
 ## Prompt coupling
 
-`prompt_gemma.txt` is the prompt the adapter was trained on (`scripts/utils/prompt_summarize.txt` in the training repository). A retrained adapter with a different prompt needs both files changed together; the configuration is `prompt_editable=False` for that reason.
+`prompt_gemma.txt` is the prompt the adapter was trained on (`scripts/utils/prompt_summarize.txt` in the training repository). A retrained adapter with a different prompt needs both files changed together. Users can edit the prompt in the UI (`prompt_editable=True`); the hint under the editor (`prompt_note` in `llm_config.py`) says that the default is the training prompt, and the "Standard" button restores it. A prompt that a user edited stays in that browser; after a retrain with a new prompt such a user keeps the old text until they press "Standard".
 
 ## History
 

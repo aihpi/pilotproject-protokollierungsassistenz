@@ -208,6 +208,10 @@ class LLMConfigPublic(BaseModel):
     system_prompt: str
     # Markdown usage notes for this configuration, None when it has none.
     usage_notes: Optional[str] = None
+    # Hint shown under the prompt editor, None for the generic hint.
+    prompt_note: Optional[str] = None
+    # False when the no-TOP path must keep this config's own prompt.
+    uses_generic_prompt: bool = True
 
 
 class LLMConfigsResponse(BaseModel):
@@ -272,6 +276,8 @@ async def get_llm_configs():
                 prompt_editable=cfg.prompt_editable,
                 system_prompt=cfg.system_prompt,
                 usage_notes=cfg.usage_notes,
+                prompt_note=cfg.prompt_note,
+                uses_generic_prompt=cfg.uses_generic_prompt,
             )
             for cfg in list_configs()
         ],
@@ -484,7 +490,7 @@ async def generate_summary(request: SummarizeRequest):
     )
     # Editable configs accept a custom prompt; locked ones are pinned server-side.
     if cfg.prompt_editable:
-        system_prompt = request.system_prompt or cfg.system_prompt
+        system_prompt = (request.system_prompt or "").strip() or cfg.system_prompt
     else:
         system_prompt = cfg.system_prompt
 

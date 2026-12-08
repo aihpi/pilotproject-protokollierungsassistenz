@@ -213,8 +213,8 @@ export default function LLMSettingsPanel({
                   Der System-Prompt definiert, wie die KI die Zusammenfassungen erstellt.
                 </p>
                 <p className="mt-1 text-xs text-amber-600">
-                  Hinweis: Eine Änderung des Prompts kann die Qualität verringern, wenn das
-                  Modell auf den Standard-Prompt abgestimmt ist.
+                  {selectedConfig?.prompt_note ??
+                    'Hinweis: Eine Änderung des Prompts kann die Qualität verringern, wenn das Modell auf den Standard-Prompt abgestimmt ist.'}
                 </p>
               </>
             ) : (
