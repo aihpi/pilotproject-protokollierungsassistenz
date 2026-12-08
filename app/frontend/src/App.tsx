@@ -80,6 +80,12 @@ export default function App() {
   const [llmConfigs, setLlmConfigs] = useState<LLMConfigPublic[]>([]);
   // System prompt used for the no-TOP "whole conversation" path
   const [genericPrompt, setGenericPrompt] = useState<string>("");
+  // Prompt for the no-TOP path. A fine-tuned config keeps its own prompt there.
+  const noTopPrompt =
+    llmConfigs.find((c) => c.id === llmSettings.configId)?.uses_generic_prompt ===
+    false
+      ? llmSettings.systemPrompt
+      : genericPrompt;
   // Whether the initial /api/llm-configs fetch has settled. Config-dependent
   // requests (summary, telemetry) must wait for this so they don't go out with
   // the empty seed values in DEFAULT_LLM_SETTINGS.
@@ -212,7 +218,7 @@ export default function App() {
         {
           configId: llmSettings.configId,
           model: llmSettings.model,
-          systemPrompt: genericPrompt,
+          systemPrompt: noTopPrompt,
           topIndex: 1,
         }
       );
@@ -226,7 +232,7 @@ export default function App() {
           protocolCharCount: result.summary.length,
           summarizationDurationSeconds: result.durationSeconds,
           llmModel: llmSettings.model,
-          systemPrompt: genericPrompt,
+          systemPrompt: noTopPrompt,
           configId: llmSettings.configId,
         });
       }
@@ -363,7 +369,7 @@ export default function App() {
 
     const validTops = tops.filter((t) => t.trim() !== "");
     const topLines = transcript.filter((_, i) => assignments[i] === topIndex);
-    const prompt = skippedAssignment ? genericPrompt : llmSettings.systemPrompt;
+    const prompt = skippedAssignment ? noTopPrompt : llmSettings.systemPrompt;
 
     try {
       const result = await generateSummary(
