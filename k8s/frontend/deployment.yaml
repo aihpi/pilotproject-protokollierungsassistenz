@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/aihpi/pilotproject-protokollierungsassistenz/frontend:sha-53d9a6f
+          image: ghcr.io/aihpi/pilotproject-protokollierungsassistenz/frontend:sha-2fa7be7
           ports:
             - containerPort: 80
           env:
